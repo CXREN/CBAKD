@@ -10,8 +10,8 @@
 /// ill-conditioned inputs.
 pub struct LU {
   lu : Matrix
-  piv : Array[Int]
-  sign : Int
+  piv : Array[Int32]
+  sign : Int32
 }
 
 ///|

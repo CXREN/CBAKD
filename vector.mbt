@@ -5,7 +5,7 @@
 /// ownership model as `Matrix`: callers provide the backing array, and
 /// construction validates length.
 pub struct Vector {
-  len : Int
+  len : Int32
   data : Array[Double]
 }
 
@@ -17,31 +17,31 @@ pub fn Vector::new(data : Array[Double]) -> Vector {
 
 ///|
 /// The all-zero vector of length `n`.
-pub fn Vector::zeros(n : Int) -> Vector {
+pub fn Vector::zeros(n : Int32) -> Vector {
   { len: n, data: Array::make(n, 0.0), }
 }
 
 ///|
 /// The vector of length `n` filled with a constant value.
-pub fn Vector::filled(n : Int, value : Double) -> Vector {
+pub fn Vector::filled(n : Int32, value : Double) -> Vector {
   { len: n, data: Array::make(n, value), }
 }
 
 ///|
 /// Number of elements.
-pub fn Vector::length(self : Vector) -> Int {
+pub fn Vector::length(self : Vector) -> Int32 {
   self.len
 }
 
 ///|
 /// Element at index `i`.
-pub fn Vector::get(self : Vector, i : Int) -> Double {
+pub fn Vector::get(self : Vector, i : Int32) -> Double {
   self.data[i]
 }
 
 ///|
 /// Set element at index `i`.
-pub fn Vector::set(self : Vector, i : Int, value : Double) -> Unit {
+pub fn Vector::set(self : Vector, i : Int32, value : Double) -> Unit {
   self.data[i] = value
 }
 

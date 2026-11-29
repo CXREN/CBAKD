@@ -6,14 +6,14 @@
 /// `i * cols + j`). The type is deliberately lightweight: callers own the
 /// data array, and construction only validates shape.
 pub struct Matrix {
-  rows : Int
-  cols : Int
+  rows : Int32
+  cols : Int32
   data : Array[Double]
 }
 
 ///|
 /// Build a matrix from a row-major array, validating the shape.
-pub fn Matrix::new(rows : Int, cols : Int, data : Array[Double]) -> Matrix {
+pub fn Matrix::new(rows : Int32, cols : Int32, data : Array[Double]) -> Matrix {
   if rows < 0 || cols < 0 {
     abort("Matrix::new: negative dimension")
   }
@@ -25,19 +25,19 @@ pub fn Matrix::new(rows : Int, cols : Int, data : Array[Double]) -> Matrix {
 
 ///|
 /// The `rows × cols` zero matrix.
-pub fn Matrix::zeros(rows : Int, cols : Int) -> Matrix {
+pub fn Matrix::zeros(rows : Int32, cols : Int32) -> Matrix {
   { rows, cols, data: Array::make(rows * cols, 0.0), }
 }
 
 ///|
 /// The `rows × cols` matrix filled with a constant value.
-pub fn Matrix::filled(rows : Int, cols : Int, value : Double) -> Matrix {
+pub fn Matrix::filled(rows : Int32, cols : Int32, value : Double) -> Matrix {
   { rows, cols, data: Array::make(rows * cols, value), }
 }
 
 ///|
 /// The `n × n` identity matrix.
-pub fn Matrix::identity(n : Int) -> Matrix {
+pub fn Matrix::identity(n : Int32) -> Matrix {
   let data = Array::make(n * n, 0.0)
   for i in 0..<n {
     data[i * n + i] = 1.0
@@ -47,25 +47,25 @@ pub fn Matrix::identity(n : Int) -> Matrix {
 
 ///|
 /// Number of rows.
-pub fn Matrix::rows(self : Matrix) -> Int {
+pub fn Matrix::rows(self : Matrix) -> Int32 {
   self.rows
 }
 
 ///|
 /// Number of columns.
-pub fn Matrix::cols(self : Matrix) -> Int {
+pub fn Matrix::cols(self : Matrix) -> Int32 {
   self.cols
 }
 
 ///|
 /// Element at row `i`, column `j`.
-pub fn Matrix::get(self : Matrix, i : Int, j : Int) -> Double {
+pub fn Matrix::get(self : Matrix, i : Int32, j : Int32) -> Double {
   self.data[i * self.cols + j]
 }
 
 ///|
 /// Set element at row `i`, column `j`.
-pub fn Matrix::set(self : Matrix, i : Int, j : Int, value : Double) -> Unit {
+pub fn Matrix::set(self : Matrix, i : Int32, j : Int32, value : Double) -> Unit {
   self.data[i * self.cols + j] = value
 }
 
@@ -99,7 +99,7 @@ pub fn Matrix::transpose(self : Matrix) -> Matrix {
 
 ///|
 /// Column `j` as a fresh vector.
-pub fn Matrix::column(self : Matrix, j : Int) -> Vector {
+pub fn Matrix::column(self : Matrix, j : Int32) -> Vector {
   let v = Vector::zeros(self.rows)
   for i in 0..<self.rows {
     v.data[i] = self.data[i * self.cols + j]
@@ -109,7 +109,7 @@ pub fn Matrix::column(self : Matrix, j : Int) -> Vector {
 
 ///|
 /// Swap rows `i` and `j` in place.
-pub fn Matrix::swap_rows(self : Matrix, i : Int, j : Int) -> Unit {
+pub fn Matrix::swap_rows(self : Matrix, i : Int32, j : Int32) -> Unit {
   if i != j {
     for c in 0..<self.cols {
       let t = self.data[i * self.cols + c]
