@@ -41,13 +41,18 @@ let fit = @cbakd.lstsq(design, y)        // fit = [2, 3]
 ### Solvers
 
 - `solve(a, b)` — square system `A·x = b` via LU with partial pivoting.
-- `lstsq(a, b)` — least-squares `min ‖A·x − b‖₂` via Householder QR.
+- `lstsq(a, b)` — least-squares `min ‖A·x − b‖₂` through the SVD
+  pseudoinverse. Full-rank systems get the classical answer; rank-deficient
+  and wide (`m < n`) systems get the minimum-norm solution instead of a
+  division by zero.
 
 ### Factorizations
 
 - `lu(a)` → `LU`, with `LU::solve`, `LU::det`, `LU::inverse`.
 - `cholesky(a)` → lower `L` with `A = L·Lᵀ`; also `cholesky_solve(a, b)`.
-- `qr(a)` → `QR`, an orthogonal `Q` and upper-triangular `R`; also `QR::solve`.
+- `qr(a)` → `QR`, an orthogonal `Q` and upper-triangular `R`; `QR::solve`
+  raises `Singular` when `R` has a (near-)zero diagonal entry — use `lstsq`
+  for those systems.
 
 ### Decompositions & analysis
 
@@ -66,9 +71,21 @@ moon run example
 
 - LU uses partial pivoting; a zero pivot raises `Singular`.
 - `qr` and `svd` expect a tall matrix (`m ≥ n`); `pca` needs at least two
-  samples.
+  samples. `lstsq` accepts either shape.
 - The eigensolver and SVD are Jacobi methods: unconditionally convergent for
-  symmetric matrices, and accurate even for very small singular values.
+  symmetric matrices, and accurate even for very small singular values. Their
+  stopping rule is relative to the matrix, so a problem scaled by 1e6
+  converges on the same criterion as one scaled by 1.
+- A rank-deficient matrix is a legal input to `svd`. Singular values at the
+  rounding level are reported as exactly zero, and the corresponding columns
+  of `U` are completed from the standard basis, so `UᵀU = I` and `VᵀV = I`
+  hold for every input — not only for full-rank ones. `A = U·diag(s)·Vᵀ` is
+  preserved by the completion because those singular values are zero.
+- `lstsq` drops singular values at the same rounding level `svd` does
+  (1e-13 of the largest, loosened for very large matrices), which is what
+  makes a rank-deficient fit return a finite minimum-norm answer instead of
+  `Inf`/`NaN`. A matrix of all zeros is not an error there: its solution is
+  `x = 0`.
 
 ## License
 

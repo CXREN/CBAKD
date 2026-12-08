@@ -52,4 +52,16 @@ fn main raise {
   println(
     "pca      first component      ->  [\{p.components.get(0, 0)}, \{p.components.get(1, 0)}]",
   )
+
+  // 7. A rank-deficient least-squares fit. Columns 0 and 1 are identical, so
+  //    the system has no unique minimizer; the answer is the shortest one,
+  //    and it stays finite.
+  let rank_deficient = @cbakd.Matrix::new(4, 3, [
+    1.0, 1.0, 1.0, 1.0, 1.0, 2.0, 1.0, 1.0, 3.0, 1.0, 1.0, 4.0,
+  ])
+  let rhs = @cbakd.Vector::new([1.0, 2.0, 3.0, 4.0])
+  let xr = @cbakd.lstsq(rank_deficient, rhs)
+  println(
+    "lstsq  rank-deficient fit    ->  x = [\{xr.get(0)}, \{xr.get(1)}, \{xr.get(2)}]",
+  )
 }

@@ -3,9 +3,10 @@
 /// CBAKD is a flat, single-package library of double-precision dense numerical
 /// linear algebra. The `Matrix` and `Vector` value types are joined directly by
 /// the algorithms layered on top of them — LU (with partial pivoting),
-/// Cholesky, Householder QR, linear-system solvers, least squares, a symmetric
-/// eigenvalue decomposition, the singular value decomposition, and principal
-/// component analysis — with no internal sub-package boundaries.
+/// Cholesky, Householder QR, linear-system solvers, least squares through the
+/// SVD pseudoinverse, a symmetric eigenvalue decomposition, the singular value
+/// decomposition, and principal component analysis — with no internal
+/// sub-package boundaries.
 
 ///|
 /// The package version.

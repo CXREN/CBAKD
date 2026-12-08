@@ -38,3 +38,21 @@ test "eig_sym handles a diagonal matrix" {
   // The eigenvectors are the coordinate axes, so V is a permutation/identity.
   assert_true(mat_close(v.transpose().mul(v), @CBAKD.Matrix::identity(3)))
 }
+
+///|
+test "eig_sym stays accurate when the matrix is large in magnitude" {
+  let a = @CBAKD.Matrix::new(3, 3, [
+    4.0e6, 1.0e6, 2.0e6, 1.0e6, 3.0e6, 0.0, 2.0e6, 0.0, 5.0e6,
+  ])
+  let (w, v) = @CBAKD.eig_sym(a)
+  let vw = @CBAKD.Matrix::zeros(3, 3)
+  for i in 0..<3 {
+    for j in 0..<3 {
+      vw.set(i, j, v.get(i, j) * w.get(j))
+    }
+  }
+  // An absolute 1e-12 cutoff would have stopped the sweeps while the
+  // off-diagonals were still large relative to a matrix of size 1e6.
+  assert_true(mat_rel_close(a.mul(v), vw, 1.0e-12))
+  assert_true(mat_close(v.transpose().mul(v), @CBAKD.Matrix::identity(3)))
+}
