@@ -162,3 +162,18 @@ test "qr raises DimensionMismatch when m < n" {
   }
   assert_true(is_dim)
 }
+
+///|
+test "QR::solve refuses a rank-deficient system" {
+  let a = @CBAKD.Matrix::new(4, 2, [1.0, 1.0, 2.0, 2.0, 3.0, 3.0, 4.0, 4.0])
+  let f = @CBAKD.qr(a)
+  let b = @CBAKD.Vector::new([1.0, 1.0, 1.0, 1.0])
+  let is_singular = try {
+    let _ = f.solve(b)
+    false
+  } catch {
+    Singular => true
+    _ => false
+  }
+  assert_true(is_singular)
+}
