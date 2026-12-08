@@ -263,7 +263,11 @@ pub fn qr(a : Matrix) -> QR raise LinAlgError {
 ///|
 /// Solve the least-squares problem `min ‖A·x − b‖₂` using `A = Q·R`.
 ///
-/// Computes `x = R⁻¹ · (Qᵀ b)` on the top `n × n` block of `R`.
+/// Computes `x = R⁻¹ · (Qᵀ b)` on the top `n × n` block of `R`. Raises
+/// `Singular` when a diagonal entry of `R` sits at rounding level: a
+/// rank-deficient `A` has no unique solution through this route, and
+/// dividing by that entry would return `Inf`/`NaN` instead of saying so.
+/// `lstsq` is the entry point that handles rank-deficient systems.
 pub fn QR::solve(self : QR, b : Vector) -> Vector raise LinAlgError {
   let m = self.q.rows()
   let n = self.r.cols()
@@ -278,14 +282,31 @@ pub fn QR::solve(self : QR, b : Vector) -> Vector raise LinAlgError {
     }
     c.set(i, s)
   }
+  // A rank-deficient A leaves (near-)zero pivots on R's diagonal. Refuse
+  // rather than divide by them.
+  let mut rmax = 0.0
+  for i in 0..<n {
+    let d = self.r.get(i, i).abs()
+    if d > rmax {
+      rmax = d
+    }
+  }
+  if rmax == 0.0 {
+    raise Singular
+  }
+  let rtol = rmax * n.to_double() * 2.2204460492503131e-16
   let x = Vector::zeros(n)
   for i in 0..<n {
     let row = n - 1 - i
+    let pivot = self.r.get(row, row)
+    if pivot.abs() <= rtol {
+      raise Singular
+    }
     let mut s = c.get(row)
     for j in (row + 1)..<n {
       s = s - self.r.get(row, j) * x.get(j)
     }
-    x.set(row, s / self.r.get(row, row))
+    x.set(row, s / pivot)
   }
   x
 }
