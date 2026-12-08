@@ -14,7 +14,11 @@ pub fn eig_sym(a : Matrix) -> (Vector, Matrix) raise LinAlgError {
   let n = a.rows()
   let m = a.copy()
   let v = Matrix::identity(n)
-  let tol = 1.0e-12
+  // An absolute cutoff only means "negligible" for matrices of unit scale.
+  // Tie it to the Frobenius norm so a matrix with entries of 1e6 converges on
+  // the same relative criterion as one with entries of 1.
+  let scale = m.norm_fro()
+  let tol = 1.0e-14 * scale
   let max_iter = n * n * 50
   let mut iter = 0
   let mut done = false
