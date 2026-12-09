@@ -15,7 +15,7 @@ CBAKD is a single flat package with no dependencies. Build it from a checkout:
 ```sh
 git clone https://github.com/CXREN/CBAKD.git
 cd CBAKD
-moon check && moon test     # 52 tests, on wasm / wasm-gc / js
+moon check && moon test     # 52 tests
 ```
 
 From your own package, import it under an explicit alias:
@@ -100,6 +100,8 @@ moon run example
   makes a rank-deficient fit return a finite minimum-norm answer instead of
   `Inf`/`NaN`. A matrix of all zeros is not an error there: its solution is
   `x = 0`.
+- `moon test` passes on all three backends — `wasm`, `wasm-gc` and `js` —
+  52 / 52 each.
 
 ## License
 
