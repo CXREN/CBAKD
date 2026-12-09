@@ -10,7 +10,8 @@ WASM.
 
 ## Install
 
-CBAKD is a single flat package with no dependencies. Build it from a checkout:
+CBAKD is a single flat package with no dependencies. Build and test it from a
+checkout:
 
 ```sh
 git clone https://github.com/CXREN/CBAKD.git
@@ -18,13 +19,18 @@ cd CBAKD
 moon check && moon test     # 52 tests
 ```
 
-From your own package, import it under an explicit alias:
+To use it from your own package, depend on that directory and import it under
+an explicit alias — the demo uses `@cbakd`:
 
 ```moonbit
 import {
   "CXREN/CBAKD" @cbakd,
 }
 ```
+
+Every solver raises `LinAlgError` (dimension mismatch, singular matrix, or a
+matrix that is not positive definite), so the calls below sit in a `raise`
+context.
 
 ## Quick start
 
