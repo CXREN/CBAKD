@@ -1,5 +1,7 @@
 # CBAKD
 
+[![CI](https://github.com/CXREN/CBAKD/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CXREN/CBAKD/actions/workflows/ci.yml)
+
 Dense numerical linear algebra in pure MoonBit — `Matrix` and `Vector` value
 types, LU / Cholesky / QR factorizations, linear and least-squares solvers, a
 symmetric eigensolver, the singular value decomposition, and principal
@@ -8,8 +10,20 @@ WASM.
 
 ## Install
 
+CBAKD is a single flat package with no dependencies. Build it from a checkout:
+
 ```sh
-moon add CXREN/CBAKD
+git clone https://github.com/CXREN/CBAKD.git
+cd CBAKD
+moon check && moon test     # 52 tests, on wasm / wasm-gc / js
+```
+
+From your own package, import it under an explicit alias:
+
+```moonbit
+import {
+  "CXREN/CBAKD" @cbakd,
+}
 ```
 
 ## Quick start
